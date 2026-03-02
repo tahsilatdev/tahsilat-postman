@@ -44,11 +44,6 @@
 								"key": "Content-Type",
 								"value": "{{content-type}}",
 								"type": "text"
-							},
-							{
-								"key": "Accept-Language",
-								"value": "{{lang}}",
-								"type": "text"
 							}
 						],
 						"url": {
@@ -108,6 +103,11 @@
 								"key": "Accept-Language",
 								"value": "{{lang}}",
 								"type": "text"
+							},
+							{
+								"key": "Origin",
+								"value": "https://test.com",
+								"type": "text"
 							}
 						],
 						"body": {
@@ -135,14 +135,14 @@
 								},
 								{
 									"key": "expiry_month",
-									"value": "<string>",
+									"value": "<int>",
 									"description": "Just white label payment",
 									"type": "text",
 									"disabled": true
 								},
 								{
 									"key": "expiry_year",
-									"value": "<string>",
+									"value": "<int>",
 									"description": "Just white label payment",
 									"type": "text",
 									"disabled": true
@@ -150,6 +150,13 @@
 								{
 									"key": "cvv",
 									"value": "<string>",
+									"description": "Just white label payment",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "installment_count",
+									"value": "<int>",
 									"description": "Just white label payment",
 									"type": "text",
 									"disabled": true
@@ -167,12 +174,6 @@
 									"disabled": true
 								},
 								{
-									"key": "installment_count",
-									"value": "<int>",
-									"type": "text",
-									"disabled": true
-								},
-								{
 									"key": "redirect_url",
 									"value": "<string>",
 									"type": "text",
@@ -180,14 +181,14 @@
 								},
 								{
 									"key": "pre_auth",
-									"value": "<bool>",
+									"value": "<boolean>",
 									"description": "true: pre auth | empty or false non pre auth",
 									"type": "text",
 									"disabled": true
 								},
 								{
 									"key": "products",
-									"value": "<json-array>",
+									"value": "[{\"product_name\": \"Premium Subscription\", \"price\": 10000, \"description\": \"Monthly premium subscription\", \"metadata\": { \"category\": \"subscription\" }}]",
 									"type": "text",
 									"disabled": true
 								},
@@ -211,9 +212,20 @@
 									"disabled": true
 								},
 								{
-									"key": "metadata",
-									"value": "{\"key\":\"value\", \"key2\":\"value2\",\"key3\":\"value3\"}",
-									"description": "<object>-<key:value>",
+									"key": "metadata[0][key]",
+									"value": "<string>",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "metadata[0][value]",
+									"value": "<string>",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "<string>",
 									"type": "text",
 									"disabled": true
 								}
@@ -268,7 +280,7 @@
 								}
 							]
 						},
-						"method": "POST",
+						"method": "GET",
 						"header": [
 							{
 								"key": "Content-Type",
@@ -281,22 +293,17 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": [
-								{
-									"key": "bin_number",
-									"value": "<int>",
-									"description": "6 Digits",
-									"type": "text",
-									"disabled": true
-								}
-							]
-						},
 						"url": {
 							"raw": "{{api_base_url}}bin-lookup",
 							"host": [
 								"{{api_base_url}}bin-lookup"
+							],
+							"query": [
+								{
+									"key": "bin_number",
+									"value": "<string>",
+									"disabled": true
+								}
 							]
 						},
 						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
@@ -327,7 +334,12 @@
 					],
 					"protocolProfileBehavior": {
 						"disableBodyPruning": true,
-						"disabledSystemHeaders": {}
+						"disabledSystemHeaders": {
+							"accept-encoding": true,
+							"connection": true,
+							"accept": true,
+							"user-agent": true
+						}
 					},
 					"request": {
 						"auth": {
@@ -558,7 +570,8 @@
 						}
 					],
 					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
+						"disabledSystemHeaders": {},
+						"disableBodyPruning": true
 					},
 					"request": {
 						"auth": {
@@ -571,7 +584,7 @@
 								}
 							]
 						},
-						"method": "POST",
+						"method": "GET",
 						"header": [
 							{
 								"key": "Content-Type",
@@ -586,22 +599,7 @@
 						],
 						"body": {
 							"mode": "urlencoded",
-							"urlencoded": [
-								{
-									"key": "bin_number",
-									"value": "<int>",
-									"description": "6 digits",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "commission_by",
-									"value": "<int>",
-									"description": "1 or 2",
-									"type": "text",
-									"disabled": true
-								}
-							]
+							"urlencoded": []
 						},
 						"url": {
 							"raw": "{{api_base_url}}pos/commissions",
@@ -610,6 +608,13 @@
 							],
 							"path": [
 								"commissions"
+							],
+							"query": [
+								{
+									"key": "bin_number",
+									"value": "<string>",
+									"disabled": true
+								}
 							]
 						},
 						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
@@ -724,9 +729,14 @@
 									"disabled": true
 								},
 								{
-									"key": "metadata",
-									"value": "{\"key\":\"value\", \"key2\":\"value2\",\"key3\":\"value3\"}",
-									"description": "<object>-<key:value>",
+									"key": "metadata[0][key]",
+									"value": "<string>",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "metadata[0][value]",
+									"value": "<string>",
 									"type": "text",
 									"disabled": true
 								}
@@ -1017,27 +1027,27 @@
 									"disabled": true
 								},
 								{
-									"key": "metadata",
-									"value": "{\"key\":\"value\", \"key2\":\"value2\",\"key3\":\"value3\"}",
+									"key": "metadata[0][key]",
+									"value": "<string>",
 									"description": "<object>-<key:value>",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "metadata[0][value]",
+									"value": "<string>",
 									"type": "text",
 									"disabled": true
 								}
 							]
 						},
 						"url": {
-							"raw": "{{api_base_url}}customers/:customer_id",
+							"raw": "{{api_base_url}}customers/89835693130907",
 							"host": [
 								"{{api_base_url}}customers"
 							],
 							"path": [
-								":customer_id"
-							],
-							"variable": [
-								{
-									"key": "customer_id",
-									"value": ""
-								}
+								"89835693130907"
 							]
 						},
 						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
@@ -1182,9 +1192,14 @@
 									"disabled": true
 								},
 								{
-									"key": "metadata",
-									"value": "{\"key\":\"value\", \"key2\":\"value2\",\"key3\":\"value3\"}",
-									"description": "<object>-<key:value>",
+									"key": "metadata[0][key]",
+									"value": "<string>",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "metadata[0][value]",
+									"value": "<string>",
 									"type": "text",
 									"disabled": true
 								}
@@ -1445,9 +1460,15 @@
 									"disabled": true
 								},
 								{
-									"key": "metadata",
-									"value": "{\"key\":\"value\", \"key2\":\"value2\",\"key3\":\"value3\"}",
+									"key": "metadata[0][key]",
+									"value": "<string>",
 									"description": "<object>-<key:value>",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "metadata[0][value]",
+									"value": "<string>",
 									"type": "text",
 									"disabled": true
 								}
@@ -1563,33 +1584,27 @@
 	"variable": [
 		{
 			"key": "api_base_url",
-			"value": "https://api.tahsilat.dev/v1/",
-			"type": "string"
+			"value": "https://api.sandbox.tahsilat.com/v1/"
 		},
 		{
 			"key": "content-type",
-			"value": "application/json",
-			"type": "string"
+			"value": "application/json;"
 		},
 		{
 			"key": "lang",
-			"value": "tr",
-			"type": "string"
-		},
-		{
-			"key": "access_token",
-			"value": "access_token",
-			"type": "string"
+			"value": "tr"
 		},
 		{
 			"key": "public_key",
-			"value": "pk_test_xxx",
-			"type": "string"
+			"value": "pk_test_xx or sk_live_xx"
 		},
 		{
 			"key": "secret_key",
-			"value": "sk_test_xxx",
-			"type": "string"
+			"value": "sk_test_xx or sk_live_xx"
+		},
+		{
+			"key": "access_token",
+			"value": ""
 		}
 	]
 }
