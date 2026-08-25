@@ -4,7 +4,8 @@
 		"name": "Tahsilat Payment API",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "11592891",
-		"_collection_link": "https://crimson-flare-257623.postman.co/workspace/Tahsilat-Payment-API~c98183b8-d594-4a38-9939-9f91e6916458/collection/11592891-38f571f9-2f9b-43cf-93f6-2fc61f74314a?action=share&source=collection_link&creator=11592891"
+		"_collection_link": "https://crimson-flare-257623.postman.co/workspace/Tahsilat-Payment-API~c98183b8-d594-4a38-9939-9f91e6916458/collection/11592891-38f571f9-2f9b-43cf-93f6-2fc61f74314a?action=share&source=collection_link&creator=11592891",
+		"description": "Tahsilat Payment API koleksiyonu.\n\n1. `secret_key` (veya `public_key`) değişkenini girin.\n2. **Token > Get Token** isteğini çalıştırın; dönen `access_token` otomatik olarak koleksiyon değişkenine yazılır ve diğer isteklerde kullanılır.\n3. `api_base_url` test için `https://api.sandbox.tahsilat.com/v1/`, canlı için `https://api.tahsilat.com/v1/` olmalıdır.\n\nTutarlar kuruş cinsindendir (99,99 TL için 9999). Dokümantasyon: https://docs.tahsilat.com/"
 	},
 	"item": [
 		{
@@ -12,579 +13,8 @@
 			"item": [
 				{
 					"name": "Get Token",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{secret_key}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "{{api_base_url}}token/get-token",
-							"host": [
-								"{{api_base_url}}token"
-							],
-							"path": [
-								"get-token"
-							]
-						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "Payment",
-			"item": [
-				{
-					"name": "3ds",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
-							{
-								"key": "Accept-Language",
-								"value": "{{lang}}",
-								"type": "text"
-							},
-							{
-								"key": "Origin",
-								"value": "https://test.com",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": [
-								{
-									"key": "customer_id",
-									"value": "<int>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "cardholder_name",
-									"value": "<string>",
-									"description": "Just white label payment",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "card_number",
-									"value": "<string>",
-									"description": "Just white label payment",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "expiry_month",
-									"value": "<int>",
-									"description": "Just white label payment",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "expiry_year",
-									"value": "<int>",
-									"description": "Just white label payment",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "cvv",
-									"value": "<string>",
-									"description": "Just white label payment",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "installment_count",
-									"value": "<int>",
-									"description": "Just white label payment",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "amount",
-									"value": "<int>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "currency",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "redirect_url",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "pre_auth",
-									"value": "<boolean>",
-									"description": "true: pre auth | empty or false non pre auth",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "products",
-									"value": "[{\"product_name\": \"Premium Subscription\", \"price\": 10000, \"description\": \"Monthly premium subscription\", \"metadata\": { \"category\": \"subscription\" }}]",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "product_ids[0]",
-									"value": "<int>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "product_ids[1]",
-									"value": "<int>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "white_label",
-									"value": "<bool>",
-									"description": "true: white label mode | false: not white label mode",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "metadata[0][key]",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "metadata[0][value]",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "description",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								}
-							]
-						},
-						"url": {
-							"raw": "{{api_base_url}}payment/3ds",
-							"host": [
-								"{{api_base_url}}payment"
-							],
-							"path": [
-								"3ds"
-							]
-						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "Bin",
-			"item": [
-				{
-					"name": "Bin Lookup",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "GET",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
-							{
-								"key": "Accept-Language",
-								"value": "{{lang}}",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "{{api_base_url}}bin-lookup",
-							"host": [
-								"{{api_base_url}}bin-lookup"
-							],
-							"query": [
-								{
-									"key": "bin_number",
-									"value": "<string>",
-									"disabled": true
-								}
-							]
-						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "Transaction",
-			"item": [
-				{
-					"name": "Check Status",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true,
-						"disabledSystemHeaders": {
-							"accept-encoding": true,
-							"connection": true,
-							"accept": true,
-							"user-agent": true
-						}
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "GET",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
-							{
-								"key": "Accept-Language",
-								"value": "{{lang}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": []
-						},
-						"url": {
-							"raw": "{{api_base_url}}transaction/:transaction_id",
-							"host": [
-								"{{api_base_url}}transaction"
-							],
-							"path": [
-								":transaction_id"
-							],
-							"variable": [
-								{
-									"key": "transaction_id",
-									"value": ""
-								}
-							]
-						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				},
-				{
-					"name": "Refund",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
-							{
-								"key": "Accept-Language",
-								"value": "{{lang}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": [
-								{
-									"key": "transaction_id",
-									"value": "<int>",
-									"description": "*",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "amount",
-									"value": "<int>",
-									"description": "*",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "description",
-									"value": "<string>",
-									"description": "*",
-									"type": "text",
-									"disabled": true
-								}
-							]
-						},
-						"url": {
-							"raw": "{{api_base_url}}transaction/refund",
-							"host": [
-								"{{api_base_url}}transaction"
-							],
-							"path": [
-								"refund"
-							]
-						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				},
-				{
-					"name": "Resolve Pre Auth",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
-							{
-								"key": "Accept-Language",
-								"value": "{{lang}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": [
-								{
-									"key": "transaction_id",
-									"value": "<int>",
-									"description": "* 14 digits ",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "status",
-									"value": "<bool>",
-									"description": "* true | false",
-									"type": "text",
-									"disabled": true
-								}
-							]
-						},
-						"url": {
-							"raw": "{{api_base_url}}transaction/resolve-pre-auth",
-							"host": [
-								"{{api_base_url}}transaction"
-							],
-							"path": [
-								"resolve-pre-auth"
-							]
-						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "Commissions / Installments",
-			"item": [
-				{
-					"name": "Get Commissions",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {},
-						"disableBodyPruning": true
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "GET",
 						"header": [
 							{
 								"key": "Content-Type",
@@ -597,12 +27,498 @@
 								"type": "text"
 							}
 						],
+						"url": {
+							"raw": "{{api_base_url}}token/get-token",
+							"host": [
+								"{{api_base_url}}token"
+							],
+							"path": [
+								"get-token"
+							]
+						},
+						"description": "Secret key (sunucu) veya public key (tarayıcı) ile access token üretir. Token süreli olup `expires_at` alanında bitiş zamanı döner; dönen token bu koleksiyonda otomatik kaydedilir.\n\nhttps://docs.tahsilat.com/direct-api-reference/get-token",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{secret_key}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"const body = pm.response.json();",
+									"if (body.status && body.data && body.data.access_token) {",
+									"    pm.collectionVariables.set(\"access_token\", body.data.access_token);",
+									"}"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Payment",
+			"item": [
+				{
+					"name": "Create 3DS Payment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "{{lang}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}payment/3ds",
+							"host": [
+								"{{api_base_url}}payment"
+							],
+							"path": [
+								"3ds"
+							]
+						},
+						"description": "Ödeme oturumu oluşturur ve kartın girileceği `payment_page_url` döner; kart bilgileri API'ye gönderilmez. `products` (JSON string) veya `product_ids` alanlarından biri zorunludur. Sonuç `redirect_url` adresine yönlendirme ve webhook ile bildirilir.\n\nhttps://docs.tahsilat.com/direct-api-reference/payment-3ds\n\nWhite label yetkisi olan firmalar `white_label=true` ile kart alanlarını doğrudan gönderebilir; bu durumda `payment_page_url` yerine 3D doğrulama içeriği döner. Yetkiniz yoksa bu alanları göndermeyin.",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
 						"body": {
 							"mode": "urlencoded",
-							"urlencoded": []
-						},
+							"urlencoded": [
+								{
+									"key": "amount",
+									"value": "2000",
+									"description": "Zorunlu. Kuruş cinsinden toplam tutar (20,00 TL = 2000). Gönderilen ürünlerin (products / product_ids) fiyat toplamına eşit olmalıdır.",
+									"type": "text"
+								},
+								{
+									"key": "currency",
+									"value": "TRY",
+									"description": "Zorunlu. ISO 4217 para birimi kodu.",
+									"type": "text"
+								},
+								{
+									"key": "redirect_url",
+									"value": "https://example.com/payment-result",
+									"description": "İsteğe bağlı. Ödeme sonunda müşterinin yönlendirileceği https adres.",
+									"type": "text"
+								},
+								{
+									"key": "customer_id",
+									"value": "",
+									"description": "İsteğe bağlı. 14 haneli müşteri ID.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "products",
+									"value": "[{\"product_name\": \"Test Ürünü\", \"price\": 2000, \"description\": \"Test açıklaması\"}]",
+									"description": "`product_ids` yoksa zorunlu. JSON string dizi; product_name (zorunlu), price (kuruş, zorunlu), description (isteğe bağlı).",
+									"type": "text"
+								},
+								{
+									"key": "product_ids[0]",
+									"value": "",
+									"description": "`products` yoksa zorunlu. Daha önce oluşturulmuş 14 haneli ürün ID.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "product_ids[1]",
+									"value": "",
+									"description": "",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "pre_auth",
+									"value": "false",
+									"description": "İsteğe bağlı. true ise tutar karttan çekilmez, bloke edilir; sonradan Resolve Pre-Auth ile kapatılır.",
+									"type": "text"
+								},
+								{
+									"key": "installment_count",
+									"value": "",
+									"description": "İsteğe bağlı. Taksit sayısı; Get Commissions cevabındaki `installment` değeri olduğu gibi gönderilir (düz sayı değil).",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "white_label",
+									"value": "false",
+									"description": "İsteğe bağlı. Yalnızca white label yetkisi olan firmalar için: true gönderildiğinde kart bilgileri aşağıdaki alanlarla doğrudan API'ye iletilir ve müşteri Tahsilat ödeme sayfasına yönlendirilmez. Yetkiniz yoksa isteği göndermeyin.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "cardholder_name",
+									"value": "",
+									"description": "white_label=true ise zorunlu. Kart üzerindeki isim.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "card_number",
+									"value": "",
+									"description": "white_label=true ise zorunlu. 16-20 haneli kart numarası.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "expiry_month",
+									"value": "",
+									"description": "white_label=true ise zorunlu. 01-12.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "expiry_year",
+									"value": "",
+									"description": "white_label=true ise zorunlu. 2 haneli yıl (örn. 28).",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "cvv",
+									"value": "",
+									"description": "white_label=true ise zorunlu. 3-4 haneli güvenlik kodu.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "",
+									"description": "İsteğe bağlı. En fazla 255 karakter.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "metadata[0][key]",
+									"value": "order_id",
+									"description": "İsteğe bağlı. Anahtar: küçük harf/rakam/alt çizgi, en fazla 20 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "metadata[0][value]",
+									"value": "order_521234125",
+									"description": "İsteğe bağlı. En fazla 255 karakter.",
+									"type": "text"
+								}
+							]
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Bin",
+			"item": [
+				{
+					"name": "Bin Lookup",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{lang}}",
+								"type": "text"
+							}
+						],
 						"url": {
-							"raw": "{{api_base_url}}pos/commissions",
+							"raw": "{{api_base_url}}bin-lookup?bin_number=48945540",
+							"host": [
+								"{{api_base_url}}bin-lookup"
+							],
+							"path": [],
+							"query": [
+								{
+									"key": "bin_number",
+									"value": "48945540",
+									"description": "Zorunlu. Kart numarasının ilk 8 hanesi."
+								}
+							]
+						},
+						"description": "Kartın 8 haneli BIN numarasından banka, kart markası ve kart tipini döner.\n\nhttps://docs.tahsilat.com/api-reference/bin-lookup",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Transaction",
+			"item": [
+				{
+					"name": "Get Transaction Result",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{lang}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}transaction/:transaction_id",
+							"host": [
+								"{{api_base_url}}transaction"
+							],
+							"path": [
+								":transaction_id"
+							],
+							"variable": [
+								{
+									"key": "transaction_id",
+									"value": "",
+									"description": "Ödeme oluşturma cevabındaki transaction_id"
+								}
+							]
+						},
+						"description": "İşlemin güncel durumunu döner. `payment_status` (1 başarılı, 2 başarısız, 3 bekliyor) ve `transaction_status` alanlarını birlikte değerlendirin.\n\nhttps://docs.tahsilat.com/direct-api-reference/transaction-result",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Refund",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "{{lang}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}transaction/refund",
+							"host": [
+								"{{api_base_url}}transaction"
+							],
+							"path": [
+								"refund"
+							]
+						},
+						"description": "Başarılı bir işlemi tamamen veya kısmen iade eder. `amount` gönderilmezse tutarın tamamı iade edilir. Aynı gün yapılan tam iade banka tarafında iptal olarak işlenir.\n\nhttps://docs.tahsilat.com/api-reference/transaction-refund",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "transaction_id",
+									"value": "",
+									"description": "Zorunlu. İşlem ID.",
+									"type": "text"
+								},
+								{
+									"key": "amount",
+									"value": "",
+									"description": "İsteğe bağlı. Kuruş cinsinden kısmi iade tutarı; boş bırakılırsa tam iade.",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Müşteri talebi",
+									"description": "Zorunlu. İade açıklaması, en fazla 255 karakter.",
+									"type": "text"
+								}
+							]
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Resolve Pre-Auth",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "{{lang}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}transaction/resolve-pre-auth",
+							"host": [
+								"{{api_base_url}}transaction"
+							],
+							"path": [
+								"resolve-pre-auth"
+							]
+						},
+						"description": "`pre_auth=true` ile başlatılmış ve başarılı olmuş işlemi kapatır: `status=true` bloke tutarı çeker, `status=false` blokeyi serbest bırakır.\n\nhttps://docs.tahsilat.com/direct-api-reference/resolve-pre-auth",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "transaction_id",
+									"value": "",
+									"description": "Zorunlu. 14 haneli işlem ID.",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "true",
+									"description": "Zorunlu. true: tutarı çek, false: blokeyi kaldır.",
+									"type": "text"
+								}
+							]
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Commissions / Installments",
+			"item": [
+				{
+					"name": "Get Commissions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "{{lang}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}pos/commissions?bin_number=52001700",
 							"host": [
 								"{{api_base_url}}pos"
 							],
@@ -612,14 +528,36 @@
 							"query": [
 								{
 									"key": "bin_number",
-									"value": "<string>",
-									"disabled": true
+									"value": "52001700",
+									"description": "İsteğe bağlı, önerilir. Kartın 8 haneli BIN numarası; kart-POS eşleşmesine göre oranlar döner."
 								}
 							]
 						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+						"description": "Firmanın POS tanımlarına göre taksit seçeneklerini ve komisyon oranlarını döner. Kapalı taksitler listelenmez.\n\nhttps://docs.tahsilat.com/api-reference/commissions-and-installments",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						}
 					},
-					"response": []
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
 				}
 			]
 		},
@@ -628,40 +566,12 @@
 			"item": [
 				{
 					"name": "Create Customer",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
 						"header": [
 							{
 								"key": "Content-Type",
-								"value": "{{content-type}}",
+								"value": "application/x-www-form-urlencoded",
 								"type": "text"
 							},
 							{
@@ -670,109 +580,14 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": [
-								{
-									"key": "name",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "lastname",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "phone",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "email",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "country",
-									"value": "<string>",
-									"description": "Alpha-2 Iso Codes",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "city",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "district",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "address",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "zip_code",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "metadata[0][key]",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "metadata[0][value]",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								}
-							]
-						},
 						"url": {
 							"raw": "{{api_base_url}}customers",
 							"host": [
 								"{{api_base_url}}customers"
-							]
+							],
+							"path": []
 						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				},
-				{
-					"name": "Get Customer",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
-					"request": {
+						"description": "Yeni müşteri oluşturur; dönen `id` ödeme isteğinde `customer_id` olarak kullanılır.\n\nhttps://docs.tahsilat.com/api-reference/customers/index",
 						"auth": {
 							"type": "bearer",
 							"bearer": [
@@ -783,13 +598,97 @@
 								}
 							]
 						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "John",
+									"description": "Zorunlu. Yalnızca harf, en fazla 75 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "lastname",
+									"value": "Doe",
+									"description": "Zorunlu. Yalnızca harf, en fazla 75 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "ahmet.yilmaz@gmail.com",
+									"description": "Zorunlu. Geçerli e-posta adresi.",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "5321234567",
+									"description": "Zorunlu. Başında 0 olmadan, yalnızca rakam (9-15 hane).",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "TR",
+									"description": "Zorunlu. ISO 3166-1 alpha-2 ülke kodu.",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "İstanbul",
+									"description": "İsteğe bağlı.",
+									"type": "text"
+								},
+								{
+									"key": "district",
+									"value": "Kadıköy",
+									"description": "İsteğe bağlı; city gönderildiyse zorunlu.",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "Örnek Mah. Örnek Sok. No:1",
+									"description": "İsteğe bağlı. 10-255 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "zip_code",
+									"value": "34710",
+									"description": "İsteğe bağlı. En fazla 7 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "metadata[0][key]",
+									"value": "customer_type",
+									"description": "İsteğe bağlı. Küçük harf/rakam/alt çizgi, en fazla 20 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "metadata[0][value]",
+									"value": "premium",
+									"description": "İsteğe bağlı. En fazla 255 karakter.",
+									"type": "text"
+								}
+							]
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Get Customer",
+					"request": {
 						"method": "GET",
 						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
 							{
 								"key": "Accept-Language",
 								"value": "{{lang}}",
@@ -807,35 +706,12 @@
 							"variable": [
 								{
 									"key": "customer_id",
-									"value": ""
+									"value": "",
+									"description": "14 haneli müşteri ID"
 								}
 							]
 						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				},
-				{
-					"name": "Search Customers",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
-					"request": {
+						"description": "Müşteri detayını döner.\n\nhttps://docs.tahsilat.com/api-reference/customers/index",
 						"auth": {
 							"type": "bearer",
 							"bearer": [
@@ -845,14 +721,27 @@
 									"type": "string"
 								}
 							]
-						},
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Search Customers",
+					"request": {
 						"method": "GET",
 						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
 							{
 								"key": "Accept-Language",
 								"value": "{{lang}}",
@@ -860,7 +749,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{api_base_url}}customers/search",
+							"raw": "{{api_base_url}}customers/search?start=0&limit=20&customer_id=&name_lastname=&email=&phone=&customer_date[start_date]=2025-01-01&customer_date[end_date]=2025-12-31&metadata[key]=&metadata[value]=",
 							"host": [
 								"{{api_base_url}}customers"
 							],
@@ -871,210 +760,64 @@
 								{
 									"key": "start",
 									"value": "0",
-									"disabled": true
+									"description": "Zorunlu (page yoksa). Kayıt ofseti."
 								},
 								{
 									"key": "limit",
 									"value": "20",
+									"description": "Zorunlu. 1-100."
+								},
+								{
+									"key": "customer_id",
+									"value": "",
+									"description": "14 haneli müşteri ID",
 									"disabled": true
 								},
 								{
 									"key": "name_lastname",
-									"value": "<string>",
+									"value": "",
+									"description": "Ad soyad ile arama",
 									"disabled": true
 								},
 								{
 									"key": "email",
-									"value": "<string>",
-									"disabled": true
-								},
-								{
-									"key": "customer_date[start_date]",
-									"value": "<string>",
-									"description": "Y-m-d",
-									"disabled": true
-								},
-								{
-									"key": "customer_date[end_date]",
-									"value": "<string>",
-									"description": "Y-m-d",
-									"disabled": true
-								},
-								{
-									"key": "metadata[key]",
-									"value": "<string>",
-									"disabled": true
-								},
-								{
-									"key": "metadata[value]",
-									"value": "<string>",
-									"disabled": true
-								}
-							]
-						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				},
-				{
-					"name": "Update Customer",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
-							{
-								"key": "Accept-Language",
-								"value": "{{lang}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": [
-								{
-									"key": "name",
-									"value": "<string>",
-									"description": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "lastname",
-									"value": "<string>",
-									"description": "<string>",
-									"type": "text",
+									"value": "",
+									"description": "",
 									"disabled": true
 								},
 								{
 									"key": "phone",
-									"value": "<string>",
-									"description": "<string>",
-									"type": "text",
+									"value": "",
+									"description": "",
 									"disabled": true
 								},
 								{
-									"key": "email",
-									"value": "<string>",
-									"description": "<string>",
-									"type": "text",
+									"key": "customer_date[start_date]",
+									"value": "2025-01-01",
+									"description": "YYYY-MM-DD",
 									"disabled": true
 								},
 								{
-									"key": "country",
-									"value": "<string>",
-									"description": "<string>",
-									"type": "text",
+									"key": "customer_date[end_date]",
+									"value": "2025-12-31",
+									"description": "YYYY-MM-DD",
 									"disabled": true
 								},
 								{
-									"key": "city",
-									"value": "<string>",
-									"description": "<string>",
-									"type": "text",
+									"key": "metadata[key]",
+									"value": "",
+									"description": "",
 									"disabled": true
 								},
 								{
-									"key": "district",
-									"value": "<string>",
-									"description": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "address",
-									"value": "<string>",
-									"description": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "zip_code",
-									"value": "<string>",
-									"description": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "metadata[0][key]",
-									"value": "<string>",
-									"description": "<object>-<key:value>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "metadata[0][value]",
-									"value": "<string>",
-									"type": "text",
+									"key": "metadata[value]",
+									"value": "",
+									"description": "",
 									"disabled": true
 								}
 							]
 						},
-						"url": {
-							"raw": "{{api_base_url}}customers/89835693130907",
-							"host": [
-								"{{api_base_url}}customers"
-							],
-							"path": [
-								"89835693130907"
-							]
-						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				},
-				{
-					"name": "Delete Customer",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
-					"request": {
+						"description": "Müşterileri sayfalı listeler. Filtreler isteğe bağlıdır; `page` ya da `start` ile `limit` zorunludur.\n\nhttps://docs.tahsilat.com/api-reference/customers/index",
 						"auth": {
 							"type": "bearer",
 							"bearer": [
@@ -1084,12 +827,30 @@
 									"type": "string"
 								}
 							]
-						},
-						"method": "DELETE",
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Update Customer",
+					"request": {
+						"method": "POST",
 						"header": [
 							{
 								"key": "Content-Type",
-								"value": "{{content-type}}",
+								"value": "application/x-www-form-urlencoded",
 								"type": "text"
 							},
 							{
@@ -1098,10 +859,6 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": []
-						},
 						"url": {
 							"raw": "{{api_base_url}}customers/:customer_id",
 							"host": [
@@ -1113,13 +870,165 @@
 							"variable": [
 								{
 									"key": "customer_id",
-									"value": ""
+									"value": "",
+									"description": "14 haneli müşteri ID"
 								}
 							]
 						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+						"description": "Müşteri bilgilerini günceller; alanlar Create Customer ile aynıdır.\n\nhttps://docs.tahsilat.com/api-reference/customers/index",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "John",
+									"description": "Zorunlu. Yalnızca harf, en fazla 75 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "lastname",
+									"value": "Doe",
+									"description": "Zorunlu. Yalnızca harf, en fazla 75 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "ahmet.yilmaz@gmail.com",
+									"description": "Zorunlu. Geçerli e-posta adresi.",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "5321234567",
+									"description": "Zorunlu. Başında 0 olmadan, yalnızca rakam (9-15 hane).",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "TR",
+									"description": "Zorunlu. ISO 3166-1 alpha-2 ülke kodu.",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "İstanbul",
+									"description": "İsteğe bağlı.",
+									"type": "text"
+								},
+								{
+									"key": "district",
+									"value": "Kadıköy",
+									"description": "İsteğe bağlı; city gönderildiyse zorunlu.",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "Örnek Mah. Örnek Sok. No:1",
+									"description": "İsteğe bağlı. 10-255 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "zip_code",
+									"value": "34710",
+									"description": "İsteğe bağlı. En fazla 7 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "metadata[0][key]",
+									"value": "customer_type",
+									"description": "İsteğe bağlı. Küçük harf/rakam/alt çizgi, en fazla 20 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "metadata[0][value]",
+									"value": "premium",
+									"description": "İsteğe bağlı. En fazla 255 karakter.",
+									"type": "text"
+								}
+							]
+						}
 					},
-					"response": []
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Delete Customer",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "{{lang}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}customers/:customer_id",
+							"host": [
+								"{{api_base_url}}customers"
+							],
+							"path": [
+								":customer_id"
+							],
+							"variable": [
+								{
+									"key": "customer_id",
+									"value": "",
+									"description": "14 haneli müşteri ID"
+								}
+							]
+						},
+						"description": "Müşteriyi siler.\n\nhttps://docs.tahsilat.com/api-reference/customers/index",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
 				}
 			]
 		},
@@ -1128,40 +1037,12 @@
 			"item": [
 				{
 					"name": "Create Product",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
 						"header": [
 							{
 								"key": "Content-Type",
-								"value": "{{content-type}}",
+								"value": "application/x-www-form-urlencoded",
 								"type": "text"
 							},
 							{
@@ -1170,72 +1051,14 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": [
-								{
-									"key": "product_name",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "price",
-									"value": "<int>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "description",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "metadata[0][key]",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								},
-								{
-									"key": "metadata[0][value]",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
-								}
-							]
-						},
 						"url": {
 							"raw": "{{api_base_url}}products",
 							"host": [
 								"{{api_base_url}}products"
-							]
+							],
+							"path": []
 						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				},
-				{
-					"name": "Get Product",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
-					"request": {
+						"description": "Yeni ürün oluşturur; dönen `id` ödeme isteğinde `product_ids[]` içinde kullanılır.\n\nhttps://docs.tahsilat.com/api-reference/products/index",
 						"auth": {
 							"type": "bearer",
 							"bearer": [
@@ -1246,13 +1069,61 @@
 								}
 							]
 						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "product_name",
+									"value": "Premium Paket",
+									"description": "Zorunlu. En fazla 50 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "9999",
+									"description": "Zorunlu. Kuruş cinsinden (99,99 TL = 9999).",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Aylık premium paket",
+									"description": "İsteğe bağlı. En fazla 255 karakter.",
+									"type": "text"
+								},
+								{
+									"key": "metadata[0][key]",
+									"value": "category",
+									"description": "İsteğe bağlı.",
+									"type": "text"
+								},
+								{
+									"key": "metadata[0][value]",
+									"value": "subscription",
+									"description": "İsteğe bağlı.",
+									"type": "text"
+								}
+							]
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Get Product",
+					"request": {
 						"method": "GET",
 						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
 							{
 								"key": "Accept-Language",
 								"value": "{{lang}}",
@@ -1270,36 +1141,12 @@
 							"variable": [
 								{
 									"key": "product_id",
-									"value": ""
+									"value": "",
+									"description": "14 haneli ürün ID"
 								}
 							]
 						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-					},
-					"response": []
-				},
-				{
-					"name": "Search Products",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true,
-						"disabledSystemHeaders": {}
-					},
-					"request": {
+						"description": "Ürün detayını döner.\n\nhttps://docs.tahsilat.com/api-reference/products/index",
 						"auth": {
 							"type": "bearer",
 							"bearer": [
@@ -1309,26 +1156,35 @@
 									"type": "string"
 								}
 							]
-						},
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Search Products",
+					"request": {
 						"method": "GET",
 						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
 							{
 								"key": "Accept-Language",
 								"value": "{{lang}}",
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": []
-						},
 						"url": {
-							"raw": "{{api_base_url}}products/search",
+							"raw": "{{api_base_url}}products/search?start=0&limit=20&product_id=&product_name=&financial[price]=&financial[operator]=>=&product_date[start_date]=2025-01-01&product_date[end_date]=2025-12-31&metadata[key]=&metadata[value]=",
 							"host": [
 								"{{api_base_url}}products"
 							],
@@ -1339,82 +1195,122 @@
 								{
 									"key": "start",
 									"value": "0",
-									"disabled": true
+									"description": "Zorunlu (page yoksa)."
 								},
 								{
 									"key": "limit",
 									"value": "20",
-									"disabled": true
+									"description": "Zorunlu. 1-100."
 								},
 								{
 									"key": "product_id",
-									"value": "<int>",
+									"value": "",
+									"description": "14 haneli ürün ID",
 									"disabled": true
 								},
 								{
 									"key": "product_name",
-									"value": "<string>",
+									"value": "",
+									"description": "",
 									"disabled": true
 								},
 								{
 									"key": "financial[price]",
-									"value": "<int>",
+									"value": "",
+									"description": "Kuruş cinsinden; financial[operator] ile birlikte",
 									"disabled": true
 								},
 								{
 									"key": "financial[operator]",
-									"value": "<string>",
+									"value": ">=",
+									"description": "=, >, <, >=, <=",
 									"disabled": true
 								},
 								{
 									"key": "product_date[start_date]",
-									"value": "<string>",
-									"description": "Y-m-d",
+									"value": "2025-01-01",
+									"description": "YYYY-MM-DD",
 									"disabled": true
 								},
 								{
 									"key": "product_date[end_date]",
-									"value": "<string>",
-									"description": "Y-m-d",
+									"value": "2025-12-31",
+									"description": "YYYY-MM-DD",
 									"disabled": true
 								},
 								{
 									"key": "metadata[key]",
-									"value": "<string>",
+									"value": "",
+									"description": "",
 									"disabled": true
 								},
 								{
 									"key": "metadata[value]",
-									"value": "<string>",
+									"value": "",
+									"description": "",
 									"disabled": true
 								}
 							]
 						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+						"description": "Ürünleri sayfalı listeler. Filtreler isteğe bağlıdır.\n\nhttps://docs.tahsilat.com/api-reference/products/index",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						}
 					},
-					"response": []
-				},
-				{
-					"name": "Update Product",
+					"response": [],
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
 								"type": "text/javascript",
-								"packages": {}
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
 							}
 						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
+					]
+				},
+				{
+					"name": "Update Product",
 					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "{{lang}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}products/:product_id",
+							"host": [
+								"{{api_base_url}}products"
+							],
+							"path": [
+								":product_id"
+							],
+							"variable": [
+								{
+									"key": "product_id",
+									"value": "",
+									"description": "14 haneli ürün ID"
+								}
+							]
+						},
+						"description": "Ürünü günceller; alanlar Create Product ile aynıdır.\n\nhttps://docs.tahsilat.com/api-reference/products/index",
 						"auth": {
 							"type": "bearer",
 							"bearer": [
@@ -1425,110 +1321,64 @@
 								}
 							]
 						},
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "{{content-type}}",
-								"type": "text"
-							},
-							{
-								"key": "Accept-Language",
-								"value": "{{lang}}",
-								"type": "text"
-							}
-						],
 						"body": {
 							"mode": "urlencoded",
 							"urlencoded": [
 								{
 									"key": "product_name",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
+									"value": "Premium Paket",
+									"description": "Zorunlu. En fazla 50 karakter.",
+									"type": "text"
 								},
 								{
 									"key": "price",
-									"value": "<int>",
-									"type": "text",
-									"disabled": true
+									"value": "9999",
+									"description": "Zorunlu. Kuruş cinsinden (99,99 TL = 9999).",
+									"type": "text"
 								},
 								{
 									"key": "description",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
+									"value": "Aylık premium paket",
+									"description": "İsteğe bağlı. En fazla 255 karakter.",
+									"type": "text"
 								},
 								{
 									"key": "metadata[0][key]",
-									"value": "<string>",
-									"description": "<object>-<key:value>",
-									"type": "text",
-									"disabled": true
+									"value": "category",
+									"description": "İsteğe bağlı.",
+									"type": "text"
 								},
 								{
 									"key": "metadata[0][value]",
-									"value": "<string>",
-									"type": "text",
-									"disabled": true
+									"value": "subscription",
+									"description": "İsteğe bağlı.",
+									"type": "text"
 								}
 							]
-						},
-						"url": {
-							"raw": "{{api_base_url}}products/:product_id",
-							"host": [
-								"{{api_base_url}}products"
-							],
-							"path": [
-								":product_id"
-							],
-							"variable": [
-								{
-									"key": "product_id",
-									"value": ""
-								}
-							]
-						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+						}
 					},
-					"response": []
-				},
-				{
-					"name": "Delete Product",
+					"response": [],
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"exec": [
-									"pm.test(\"Successful POST request\", function () {",
-									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-									"});",
-									""
-								],
 								"type": "text/javascript",
-								"packages": {}
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
 							}
 						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {}
-					},
+					]
+				},
+				{
+					"name": "Delete Product",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{access_token}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "DELETE",
 						"header": [
 							{
 								"key": "Content-Type",
-								"value": "{{content-type}}",
+								"value": "application/json",
 								"type": "text"
 							},
 							{
@@ -1548,63 +1398,66 @@
 							"variable": [
 								{
 									"key": "product_id",
-									"value": ""
+									"value": "",
+									"description": "14 haneli ürün ID"
 								}
 							]
 						},
-						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+						"description": "Ürünü siler.\n\nhttps://docs.tahsilat.com/api-reference/products/index",
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						}
 					},
-					"response": []
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"status=true\", function () { pm.expect(pm.response.json().status).to.eql(true); });"
+								]
+							}
+						}
+					]
 				}
 			]
 		}
 	],
-	"event": [
-		{
-			"listen": "prerequest",
-			"script": {
-				"type": "text/javascript",
-				"packages": {},
-				"exec": [
-					""
-				]
-			}
-		},
-		{
-			"listen": "test",
-			"script": {
-				"type": "text/javascript",
-				"packages": {},
-				"exec": [
-					""
-				]
-			}
-		}
-	],
+	"event": [],
 	"variable": [
 		{
 			"key": "api_base_url",
-			"value": "https://api.sandbox.tahsilat.com/v1/"
-		},
-		{
-			"key": "content-type",
-			"value": "application/json;"
+			"value": "https://api.sandbox.tahsilat.com/v1/",
+			"type": "string"
 		},
 		{
 			"key": "lang",
-			"value": "tr"
+			"value": "tr",
+			"type": "string"
 		},
 		{
 			"key": "public_key",
-			"value": "pk_test_xx or sk_live_xx"
+			"value": "pk_test_xxx",
+			"type": "string"
 		},
 		{
 			"key": "secret_key",
-			"value": "sk_test_xx or sk_live_xx"
+			"value": "sk_test_xxx",
+			"type": "string"
 		},
 		{
 			"key": "access_token",
-			"value": ""
+			"value": "",
+			"type": "string"
 		}
 	]
 }
